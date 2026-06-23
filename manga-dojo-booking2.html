@@ -201,13 +201,8 @@ const CONTACT_EMAIL = 'k.maekawa@alohamanga.com';
 const CAP = 8; // 定員
 const CAL_ID = 'dc04cf55e1f5576b829cdd7a478018a52502037f5cd62d7421ec45650000612a@group.calendar.google.com';
 
-// CORSプロキシ経由でiCalを取得（複数フォールバック）
-const ICAL_URL = `https://calendar.google.com/calendar/ical/${encodeURIComponent(CAL_ID)}/public/basic.ics`;
-const PROXIES  = [
-  `https://corsproxy.io/?url=${encodeURIComponent(ICAL_URL)}`,
-  `https://api.allorigins.win/raw?url=${encodeURIComponent(ICAL_URL)}`,
-  `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(ICAL_URL)}`,
-];
+// GAS Web API URL（CORSプロキシ不要）
+const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxkIXxPVBoW6I13Nf_jAJx2lhfLDky8NjZ_NeI8hCcnLz0FchbB058Vifp_2uMVTflh/exec';
 
 // ワークショップの時間スロット定義（タイトルにmgwを含むイベントを対象）
 const SLOTS = [
@@ -222,8 +217,8 @@ const SLOTS = [
 let currentYear  = new Date().getFullYear();
 let currentMonth = new Date().getMonth();
 let selectedDay  = null;
-// dayData: { 'YYYY-MM-DD': [ {slotLabel, booked, status}, ... ] }
-let dayData = {};
+// gasData: { 'YYYY-MM-DD': { '10am': {booked, remaining}, ... } }
+let gasData = {};
 let lastLoaded = null;
 
 // ============================================================
@@ -346,27 +341,20 @@ function buildDayData(events) {
 // ============================================================
 async function loadCalendar() {
   setStatus('loading', '📡 Googleカレンダーを読み込んでいます...');
-  let lastError = null;
-  for (const proxyUrl of PROXIES) {
-    try {
-      const res = await fetch(proxyUrl);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = await res.text();
-      if (!text.includes('BEGIN:VCALENDAR')) throw new Error('iCal形式ではありません');
-      const events = parseIcal(text);
-      dayData = buildDayData(events);
-      lastLoaded = new Date();
-      const t = lastLoaded.toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit'});
-      setStatus('ok', `✓ ${t} 更新済み（${events.length}件取得）`);
-      renderCalendar();
-      return;
-    } catch (e) {
-      lastError = e;
-      console.warn('プロキシ失敗、次を試します:', proxyUrl, e.message);
-    }
+  try {
+    const res = await fetch(GAS_API_URL);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    // jsonは { 'YYYY-MM-DD': { '10am': {booked, remaining}, ... }, ... }
+    gasData = json;
+    lastLoaded = new Date();
+    const t = lastLoaded.toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit'});
+    const count = Object.keys(json).length;
+    setStatus('ok', `✓ ${t} 更新済み（${count}日分取得）`);
+  } catch (e) {
+    setStatus('error', `⚠ 読み込みエラー: ${e.message}　—　管理者にお問い合わせください`);
+    console.error(e);
   }
-  setStatus('error', `⚠ 読み込みエラー: ${lastError.message}　—　管理者にお問い合わせください`);
-  console.error(lastError);
   renderCalendar();
 }
 
@@ -409,11 +397,12 @@ function renderCalendar() {
     cell.dataset.day = d;
 
     // 全日程にコースあり（過去日以外）
-    const slots = dayData[dateKey] || (!isPast ? [
-      { label: '10am',   booked: 0, remaining: CAP, status: 'open' },
-      { label: '1pm',    booked: 0, remaining: CAP, status: 'open' },
-      { label: '3:15pm', booked: 0, remaining: CAP, status: 'open' }
-    ] : null);
+    const gasDay = gasData[dateKey] || {};
+    const slots = isPast ? null : ['10am','1pm','3:15pm'].map(label => {
+      const d = gasDay[label] || { booked: 0, remaining: CAP };
+      const status = d.remaining <= 0 ? 'full' : d.remaining <= 3 ? 'few' : 'open';
+      return { label, booked: d.booked, remaining: d.remaining, status };
+    });
 
     let overallStatus = null;
     if (slots && !isPast) {
@@ -473,7 +462,12 @@ function selectDay(dateKey, day, dow, cellEl) {
   const dateStr = `${dowLabel}, ${monthName} ${d2}, ${y}`;
   document.getElementById('detailDate').textContent = dateStr;
 
-  const slots = dayData[dateKey] || [];
+  const gasDay = gasData[dateKey] || {};
+  const slots = ['10am','1pm','3:15pm'].map(label => {
+    const d = gasDay[label] || { booked: 0, remaining: CAP };
+    const status = d.remaining <= 0 ? 'full' : d.remaining <= 3 ? 'few' : 'open';
+    return { label, booked: d.booked, remaining: d.remaining, status };
+  });
   const sessionsEl = document.getElementById('detailSessions');
   sessionsEl.innerHTML = '';
 
