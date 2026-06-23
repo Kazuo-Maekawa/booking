@@ -204,9 +204,9 @@ const CAL_ID = 'dc04cf55e1f5576b829cdd7a478018a52502037f5cd62d7421ec45650000612a
 // CORSプロキシ経由でiCalを取得（複数フォールバック）
 const ICAL_URL = `https://calendar.google.com/calendar/ical/${encodeURIComponent(CAL_ID)}/public/basic.ics`;
 const PROXIES  = [
-  `https://api.allorigins.win/raw?url=${encodeURIComponent(ICAL_URL)}`,
   `https://corsproxy.io/?url=${encodeURIComponent(ICAL_URL)}`,
-  `https://thingproxy.freeboard.io/fetch/${ICAL_URL}`,
+  `https://api.allorigins.win/raw?url=${encodeURIComponent(ICAL_URL)}`,
+  `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(ICAL_URL)}`,
 ];
 
 // ワークショップの時間スロット定義（タイトルにmgwを含むイベントを対象）
