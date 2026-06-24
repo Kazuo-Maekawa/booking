@@ -3,121 +3,105 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MANGA DOJO Tokyo – 体験ワークショップ予約</title>
+  <title>MANGA DOJO Tokyo – Workshop Booking</title>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --charcoal: #1a1a18;
-      --cream: #f5f0e8;
-      --red: #c8342a;
-      --gold: #c4962a;
-      --cream-dim: #e8e2d6;
-      --charcoal-light: #2e2e2a;
+      --blue-light: #e6f1fb;
+      --blue-mid: #378add;
+      --blue-dark: #185fa5;
+      --blue-deeper: #0c447c;
+      --amber-light: #faeeda;
+      --amber-mid: #ba7517;
+      --red-light: #fcebeb;
+      --red-mid: #e24b4a;
+      --gray-bg: #f4f6f9;
+      --gray-border: #b5d4f4;
+      --text-primary: #042c53;
+      --text-secondary: #185fa5;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: var(--charcoal); color: var(--cream); font-family: 'Noto Sans JP', sans-serif; min-height: 100vh; }
-
-    /* HEADER */
-    header { background: var(--charcoal); border-bottom: 3px solid var(--gold); padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
-    .logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 3px; color: var(--cream); display: flex; align-items: center; gap: 10px; }
-    .logo-badge { background: var(--red); color: white; font-size: 10px; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; padding: 3px 7px; letter-spacing: 1px; }
-    .header-note { font-size: 12px; color: var(--gold); font-weight: 500; }
-
-    /* HERO */
-    .hero { background: var(--charcoal-light); padding: 48px 32px 36px; text-align: center; position: relative; overflow: hidden; border-bottom: 2px solid var(--charcoal); }
-    .hero::before { content: ''; position: absolute; top:0;left:0;right:0;bottom:0; background: repeating-linear-gradient(45deg, transparent, transparent 28px, rgba(196,150,42,0.04) 28px, rgba(196,150,42,0.04) 30px); }
-    .hero-eyebrow { font-size: 11px; letter-spacing: 4px; color: var(--gold); font-weight: 700; text-transform: uppercase; margin-bottom: 12px; position: relative; }
-    .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 7vw, 68px); letter-spacing: 4px; line-height: 1.05; color: var(--cream); position: relative; }
-    .hero-title span { color: var(--red); }
-    .hero-sub { margin-top: 14px; font-size: 13px; color: var(--cream-dim); line-height: 1.9; position: relative; }
-
-    /* STATUS BAR */
-    .status-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 24px; background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(196,150,42,0.15); flex-wrap: wrap; gap: 8px; }
-    .status-msg { font-size: 11px; color: var(--cream-dim); }
-    .status-msg.loading { color: var(--gold); }
-    .status-msg.error   { color: #e07070; }
-    .status-msg.ok      { color: #5dcf8a; }
-    .refresh-btn { background: none; border: 1px solid rgba(196,150,42,0.4); color: var(--gold); font-size: 11px; padding: 4px 10px; cursor: pointer; font-family: 'Noto Sans JP', sans-serif; transition: background 0.15s; }
-    .refresh-btn:hover { background: rgba(196,150,42,0.15); }
-
-    /* LEGEND */
-    .legend { display: flex; gap: 20px; justify-content: center; align-items: center; padding: 12px 32px; background: var(--charcoal); border-bottom: 1px solid rgba(196,150,42,0.15); flex-wrap: wrap; }
-    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--cream-dim); }
+    body { background: var(--gray-bg); color: var(--text-primary); font-family: 'Noto Sans JP', sans-serif; min-height: 100vh; }
+    header { background: var(--blue-deeper); border-bottom: 3px solid var(--blue-mid); padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 3px; color: #ffffff; display: flex; align-items: center; gap: 10px; }
+    .logo-badge { background: var(--blue-mid); color: white; font-size: 10px; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; padding: 3px 7px; letter-spacing: 1px; }
+    .header-note { font-size: 12px; color: var(--blue-light); font-weight: 500; }
+    .hero { background: var(--blue-deeper); padding: 48px 32px 36px; text-align: center; position: relative; overflow: hidden; border-bottom: 3px solid var(--blue-mid); }
+    .hero::before { content: ''; position: absolute; top:0;left:0;right:0;bottom:0; background: repeating-linear-gradient(45deg, transparent, transparent 28px, rgba(255,255,255,0.03) 28px, rgba(255,255,255,0.03) 30px); }
+    .hero-eyebrow { font-size: 11px; letter-spacing: 4px; color: var(--blue-light); font-weight: 700; text-transform: uppercase; margin-bottom: 12px; position: relative; }
+    .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 7vw, 68px); letter-spacing: 4px; line-height: 1.05; color: #ffffff; position: relative; }
+    .hero-title span { color: #85b7eb; }
+    .hero-sub { margin-top: 14px; font-size: 13px; color: var(--blue-light); line-height: 1.9; position: relative; }
+    .status-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 24px; background: #ffffff; border-bottom: 1px solid var(--gray-border); flex-wrap: wrap; gap: 8px; }
+    .status-msg { font-size: 11px; color: var(--text-secondary); }
+    .status-msg.loading { color: var(--blue-mid); }
+    .status-msg.error   { color: var(--red-mid); }
+    .status-msg.ok      { color: #0f6e56; }
+    .refresh-btn { background: none; border: 1px solid var(--gray-border); color: var(--blue-dark); font-size: 11px; padding: 4px 10px; cursor: pointer; font-family: 'Noto Sans JP', sans-serif; transition: background 0.15s; border-radius: 4px; }
+    .refresh-btn:hover { background: var(--blue-light); }
+    .legend { display: flex; gap: 20px; justify-content: center; align-items: center; padding: 12px 32px; background: #ffffff; border-bottom: 1px solid var(--gray-border); flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-primary); }
     .legend-dot { width: 14px; height: 14px; border-radius: 2px; flex-shrink: 0; }
-    .dot-open { background: #2a7a4a; }
-    .dot-few  { background: var(--gold); }
-    .dot-full { background: var(--red); }
-    .dot-none { background: #333330; border: 1px solid #444; }
-
-    /* MONTH NAV */
+    .dot-open { background: #1d9e75; }
+    .dot-few  { background: var(--amber-mid); }
+    .dot-full { background: var(--red-mid); }
+    .dot-none { background: #d3d1c7; border: 1px solid #b4b2a9; }
     .month-nav { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 22px 32px 10px; }
-    .month-label { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 3px; color: var(--cream); min-width: 200px; text-align: center; }
-    .nav-btn { background: none; border: 1px solid var(--gold); color: var(--gold); width: 36px; height: 36px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
-    .nav-btn:hover { background: var(--gold); color: var(--charcoal); }
+    .month-label { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 3px; color: var(--text-primary); min-width: 200px; text-align: center; }
+    .nav-btn { background: #ffffff; border: 1px solid var(--gray-border); color: var(--blue-dark); width: 36px; height: 36px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: background 0.15s; border-radius: 4px; }
+    .nav-btn:hover { background: var(--blue-light); }
     .nav-btn:disabled { opacity: 0.3; cursor: default; }
-    .nav-btn:disabled:hover { background: none; color: var(--gold); }
-
-    /* CALENDAR */
+    .nav-btn:disabled:hover { background: #ffffff; }
     .calendar-wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 40px; }
     .weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-bottom: 3px; }
-    .weekday { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 8px 0; color: var(--cream-dim); }
-    .weekday.sun { color: #e06060; }
-    .weekday.sat { color: #6090d0; }
+    .weekday { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 8px 0; color: var(--text-secondary); }
+    .weekday.sun { color: var(--red-mid); }
+    .weekday.sat { color: var(--blue-mid); }
     .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
-
-    .day-cell { background: var(--charcoal-light); min-height: 88px; padding: 8px; cursor: default; position: relative; border: 1px solid transparent; transition: transform 0.1s, box-shadow 0.1s; }
+    .day-cell { background: #ffffff; min-height: 88px; padding: 8px; cursor: default; position: relative; border: 1px solid #dde8f5; transition: transform 0.1s, box-shadow 0.1s; border-radius: 4px; }
     .day-cell.has-session { cursor: pointer; }
-    .day-cell.has-session:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(196,150,42,0.18); border-color: var(--gold); z-index: 2; }
-    .day-cell.empty { background: transparent; }
-    .day-cell.status-open { border-left: 3px solid #2a7a4a; }
-    .day-cell.status-few  { border-left: 3px solid var(--gold); }
-    .day-cell.status-full { border-left: 3px solid var(--red); }
-    .day-cell.selected { border-color: var(--gold) !important; border-width: 2px !important; box-shadow: 0 0 0 1px var(--gold); }
-
-    .day-num { font-size: 17px; font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; color: var(--cream-dim); line-height: 1; }
-    .day-num.sun-num { color: #e06060; }
-    .day-num.sat-num { color: #6090d0; }
-    .day-cell.today .day-num-wrap { display: inline-flex; align-items: center; justify-content: center; background: var(--gold); color: var(--charcoal); width: 26px; height: 26px; border-radius: 50%; }
-    .day-cell.today .day-num { font-size: 14px; color: var(--charcoal); }
-
+    .day-cell.has-session:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(55,138,221,0.18); border-color: var(--blue-mid); z-index: 2; }
+    .day-cell.empty { background: transparent; border-color: transparent; }
+    .day-cell.past { background: #f4f6f9; cursor: default; opacity: 0.5; }
+    .day-cell.status-open { border-left: 3px solid #1d9e75; }
+    .day-cell.status-few  { border-left: 3px solid var(--amber-mid); }
+    .day-cell.status-full { border-left: 3px solid var(--red-mid); }
+    .day-cell.selected { border-color: var(--blue-mid) !important; border-width: 2px !important; box-shadow: 0 0 0 1px var(--blue-mid); }
+    .day-num { font-size: 17px; font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; color: var(--text-primary); line-height: 1; }
+    .day-num.sun-num { color: var(--red-mid); }
+    .day-num.sat-num { color: var(--blue-mid); }
+    .day-cell.today .day-num-wrap { display: inline-flex; align-items: center; justify-content: center; background: var(--blue-mid); color: #ffffff; width: 26px; height: 26px; border-radius: 50%; }
+    .day-cell.today .day-num { font-size: 14px; color: #ffffff; }
     .day-slots { margin-top: 5px; display: flex; flex-direction: column; gap: 2px; }
-    .slot-pill { font-size: 9px; padding: 2px 4px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.3px; }
-    .pill-open { background: rgba(42,122,74,0.3); color: #5dcf8a; }
-    .pill-few  { background: rgba(196,150,42,0.3); color: var(--gold); }
-    .pill-full { background: rgba(200,52,42,0.2); color: #e07070; }
-
-    /* DETAIL PANEL */
+    .slot-pill { font-size: 9px; padding: 2px 4px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.3px; border-radius: 2px; }
+    .pill-open { background: #e1f5ee; color: #0f6e56; }
+    .pill-few  { background: var(--amber-light); color: var(--amber-mid); }
+    .pill-full { background: var(--red-light); color: var(--red-mid); }
     .detail-panel { max-width: 860px; margin: 0 auto 40px; padding: 0 20px; display: none; }
     .detail-panel.visible { display: block; }
-    .detail-box { background: var(--charcoal-light); border: 1px solid var(--gold); padding: 24px 28px; position: relative; }
-    .detail-box::before { content: 'SESSION DETAIL'; position: absolute; top: -10px; left: 18px; background: var(--gold); color: var(--charcoal); font-size: 10px; font-weight: 700; letter-spacing: 2px; padding: 2px 10px; }
-    .detail-date { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; color: var(--cream); margin-bottom: 18px; }
+    .detail-box { background: #ffffff; border: 1px solid var(--gray-border); padding: 24px 28px; position: relative; border-radius: 8px; box-shadow: 0 2px 12px rgba(55,138,221,0.08); }
+    .detail-box::before { content: 'SESSION DETAIL'; position: absolute; top: -10px; left: 18px; background: var(--blue-mid); color: #ffffff; font-size: 10px; font-weight: 700; letter-spacing: 2px; padding: 2px 10px; border-radius: 3px; }
+    .detail-date { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; color: var(--text-primary); margin-bottom: 18px; }
     .detail-sessions { display: flex; flex-direction: column; gap: 10px; }
-    .session-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: rgba(255,255,255,0.04); gap: 14px; flex-wrap: wrap; }
-    .session-time { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 1px; color: var(--cream); min-width: 90px; }
-    .session-info { flex: 1; font-size: 12px; color: var(--cream-dim); line-height: 1.7; }
+    .session-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--blue-light); gap: 14px; flex-wrap: wrap; border-radius: 6px; }
+    .session-time { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 1px; color: var(--text-primary); min-width: 90px; }
+    .session-info { flex: 1; font-size: 12px; color: var(--text-secondary); line-height: 1.7; }
     .session-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-    .session-status { font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 3px 9px; }
-    .status-label-open { background: rgba(42,122,74,0.3); color: #5dcf8a; }
-    .status-label-few  { background: rgba(196,150,42,0.3); color: var(--gold); }
-    .status-label-full { background: rgba(200,52,42,0.2); color: #e07070; }
-    .book-btn { display: inline-block; background: var(--red); color: white; padding: 6px 14px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-decoration: none; border: none; cursor: pointer; transition: background 0.15s; font-family: 'Noto Sans JP', sans-serif; }
-    .book-btn:hover { background: #a02820; }
-    .book-btn[disabled] { background: #383835; color: #666; cursor: default; pointer-events: none; }
-
-    /* SEATS VISUAL */
+    .session-status { font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 3px 9px; border-radius: 3px; }
+    .status-label-open { background: #e1f5ee; color: #0f6e56; }
+    .status-label-few  { background: var(--amber-light); color: var(--amber-mid); }
+    .status-label-full { background: var(--red-light); color: var(--red-mid); }
+    .book-btn { display: inline-block; background: var(--blue-mid); color: white; padding: 6px 14px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-decoration: none; border: none; cursor: pointer; transition: background 0.15s; font-family: 'Noto Sans JP', sans-serif; border-radius: 4px; }
+    .book-btn:hover { background: var(--blue-dark); }
+    .book-btn[disabled] { background: #d3d1c7; color: #888; cursor: default; pointer-events: none; }
     .seats-visual { display: flex; gap: 3px; margin-top: 4px; }
     .seat-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .seat-taken { background: var(--red); }
-    .seat-open  { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); }
-
-    /* NOTICE */
+    .seat-taken { background: var(--blue-mid); }
+    .seat-open  { background: #ffffff; border: 1px solid #b5d4f4; }
     .notice { max-width: 860px; margin: 0 auto 40px; padding: 0 20px; }
-    .notice-box { border: 1px solid rgba(196,150,42,0.25); padding: 14px 18px; font-size: 12px; color: var(--cream-dim); line-height: 1.9; }
-    .notice-box strong { color: var(--gold); }
-
-    footer { border-top: 1px solid rgba(196,150,42,0.25); padding: 20px 32px; text-align: center; font-size: 11px; color: #555550; letter-spacing: 1px; }
-
+    .notice-box { border: 1px solid var(--gray-border); padding: 14px 18px; font-size: 12px; color: var(--text-secondary); line-height: 1.9; background: #ffffff; border-radius: 6px; }
+    .notice-box strong { color: var(--blue-deeper); }
+    footer { border-top: 1px solid var(--gray-border); padding: 20px 32px; text-align: center; font-size: 11px; color: #888780; letter-spacing: 1px; background: #ffffff; }
     @media (max-width: 600px) {
       .day-cell { min-height: 60px; padding: 5px; }
       .day-num { font-size: 13px; }
@@ -132,28 +116,28 @@
 
 <header>
   <div class="logo">MANGA DOJO <span style="color:var(--gold)">Tokyo</span><span class="logo-badge">WORKSHOP</span></div>
-  <div class="header-note">体験ワークショップ 予約状況</div>
+  <div class="header-note">Workshop Availability</div>
 </header>
 
 <div class="hero">
   <div class="hero-eyebrow">Workshop Availability</div>
-  <div class="hero-title">体験<span>予約</span>状況</div>
+  <div class="hero-title">Workshop<span> Booking</span></div>
   <div class="hero-sub">
-    日付をクリックするとセッション詳細と予約フォームが表示されます<br>
-    <span style="color:var(--gold)">所要時間：約2時間 ／ 定員：各回8名 ／ 場所：池袋</span>
+    Click a date to view session details and book your spot<br>
+    <span style="color:var(--gold)">Duration: 2 hours &nbsp;/&nbsp; Capacity: 8 per session &nbsp;/&nbsp; Location: Ikebukuro</span>
   </div>
 </div>
 
 <div class="status-bar">
-  <div class="status-msg loading" id="statusMsg">📡 Googleカレンダーを読み込んでいます...</div>
-  <button class="refresh-btn" onclick="loadCalendar()">↻ 更新</button>
+  <div class="status-msg loading" id="statusMsg">📡 Loading schedule...</div>
+  <button class="refresh-btn" onclick="loadCalendar()">↻ Refresh</button>
 </div>
 
 <div class="legend">
-  <div class="legend-item"><div class="legend-dot dot-open"></div>空きあり</div>
-  <div class="legend-item"><div class="legend-dot dot-few"></div>残りわずか（3名以下）</div>
-  <div class="legend-item"><div class="legend-dot dot-full"></div>満席</div>
-  <div class="legend-item"><div class="legend-dot dot-none"></div>開催なし</div>
+  <div class="legend-item"><div class="legend-dot dot-open"></div>Available</div>
+  <div class="legend-item"><div class="legend-dot dot-few"></div>Partially Booked</div>
+  <div class="legend-item"><div class="legend-dot dot-full"></div>Full</div>
+  <div class="legend-item"><div class="legend-dot dot-none"></div>No Session</div>
 </div>
 
 <div class="month-nav">
@@ -184,14 +168,14 @@
 
 <div class="notice">
   <div class="notice-box">
-    <strong>📋 ご予約について：</strong>
-    ご希望の日時の「予約する」ボタンを押すとメールが起動します。件名・日時は自動入力されますので、お名前と参加人数をご記入の上お送りください。<br>
-    <strong>返信：</strong>2営業日以内にご確認のメールをお送りします。&emsp;
-    <strong>定員：</strong>各回8名（定員に達し次第締め切り）
+    <strong>📋 How to Book:</strong>
+    Click the "Book Now" button for your preferred time. The subject and date will be pre-filled — just add your name and number of participants.<br>
+    <strong>Reply:</strong> We will confirm your booking within 2 business days.&emsp;
+    <strong>Capacity:</strong> 8 per session (closes when full)
   </div>
 </div>
 
-<footer>© MANGA DOJO Tokyo / 合同会社ALOHAマンガ &nbsp;|&nbsp; k.maekawa@alohamanga.com</footer>
+<footer>© MANGA DOJO Tokyo / ALOHA MANGA LLC / Symbi LLC</footer>
 
 <script>
 // ============================================================
@@ -317,7 +301,7 @@ function buildDayData(events) {
     result[dateKey] = ALL_SLOTS.map(label => {
       const booked = slots[label] || 0;
       const remaining = Math.max(0, CAP - booked);
-      const status = remaining <= 0 ? 'full' : remaining <= 3 ? 'few' : 'open';
+      const status = remaining <= 0 ? 'full' : booked >= 1 ? 'few' : 'open';
       return { label, booked, remaining, status };
     });
   }
@@ -340,7 +324,7 @@ function buildDayData(events) {
 //  Load Calendar
 // ============================================================
 async function loadCalendar() {
-  setStatus('loading', '📡 Googleカレンダーを読み込んでいます...');
+  setStatus('loading', '📡 Loading schedule...');
   try {
     const res = await fetch(GAS_API_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -350,9 +334,9 @@ async function loadCalendar() {
     lastLoaded = new Date();
     const t = lastLoaded.toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit'});
     const count = Object.keys(json).length;
-    setStatus('ok', `✓ ${t} 更新済み（${count}日分取得）`);
+    setStatus('ok', `✓ Updated at ${t} (${count} days loaded)`);
   } catch (e) {
-    setStatus('error', `⚠ 読み込みエラー: ${e.message}　—　管理者にお問い合わせください`);
+    setStatus('error', `⚠ Failed to load: ${e.message} — please contact the administrator`);
     console.error(e);
   }
   renderCalendar();
@@ -398,15 +382,22 @@ function renderCalendar() {
 
     // 全日程にコースあり（過去日以外）
     const gasDay = gasData[dateKey] || {};
+    const isClosed = gasData[dateKey + '_closed'] || false;
     const slots = isPast ? null : ['10am','1pm','3:15pm'].map(label => {
-      const d = gasDay[label] || { booked: 0, remaining: CAP };
-      const status = d.remaining <= 0 ? 'full' : d.remaining <= 3 ? 'few' : 'open';
-      return { label, booked: d.booked, remaining: d.remaining, status };
+      const d = gasDay[label] || { booked: 0, remaining: CAP, blocked: false };
+      let status;
+      if (isClosed || d.blocked) status = 'blocked';
+      else if (d.remaining <= 0) status = 'full';
+      else if (d.booked >= 1) status = 'few';
+      else status = 'open';
+      return { label, booked: d.booked, remaining: d.remaining, status, blocked: isClosed || d.blocked };
     });
 
     let overallStatus = null;
     if (slots && !isPast) {
-      if (slots.some(s => s.status === 'open')) overallStatus = 'open';
+      const allBlocked = slots.every(s => s.blocked);
+      if (allBlocked) overallStatus = 'full';
+      else if (slots.some(s => s.status === 'open')) overallStatus = 'open';
       else if (slots.some(s => s.status === 'few')) overallStatus = 'few';
       else overallStatus = 'full';
     }
@@ -434,7 +425,7 @@ function renderCalendar() {
       slots.forEach(sl => {
         const pill = document.createElement('div');
         pill.className = `slot-pill pill-${sl.status}`;
-        pill.textContent = sl.label.split('〜')[0]; // 開始時刻のみ
+        pill.textContent = sl.label;
         slotWrap.appendChild(pill);
       });
       cell.appendChild(slotWrap);
@@ -464,9 +455,13 @@ function selectDay(dateKey, day, dow, cellEl) {
 
   const gasDay = gasData[dateKey] || {};
   const slots = ['10am','1pm','3:15pm'].map(label => {
-    const d = gasDay[label] || { booked: 0, remaining: CAP };
-    const status = d.remaining <= 0 ? 'full' : d.remaining <= 3 ? 'few' : 'open';
-    return { label, booked: d.booked, remaining: d.remaining, status };
+    const d = gasDay[label] || { booked: 0, remaining: CAP, blocked: false };
+    let status;
+    if (d.blocked) status = 'blocked';
+    else if (d.remaining <= 0) status = 'full';
+    else if (d.booked >= 1) status = 'few';
+    else status = 'open';
+    return { label, booked: d.booked, remaining: d.remaining, status, blocked: !!d.blocked };
   });
   const sessionsEl = document.getElementById('detailSessions');
   sessionsEl.innerHTML = '';
@@ -480,11 +475,17 @@ function selectDay(dateKey, day, dow, cellEl) {
       `<div class="seat-dot ${i < sl.booked ? 'seat-taken' : 'seat-open'}"></div>`
     ).join('');
 
-    const statusText = sl.status === 'open' ? `空き ${sl.remaining}席`
-                     : sl.status === 'few'  ? `残り ${sl.remaining}席`
-                     : '満席';
+    const statusText = sl.status === 'open' ? `${sl.remaining} spots left`
+                     : sl.status === 'few'  ? `${sl.remaining} spots left`
+                     : 'Full';
     const statusCls  = `status-label-${sl.status}`;
 
+    const levelMap = {
+      '10am':   'Beginner',
+      '1pm':    'Intermediate',
+      '3:15pm': 'Advanced'
+    };
+    const level = levelMap[sl.label] || '';
     const subj = encodeURIComponent(`[Reservation Request] MANGA DOJO Tokyo Workshop — ${monthName} ${d2}, ${y} ${sl.label}`);
     const body  = encodeURIComponent(
 `MANGA DOJO Tokyo — Workshop Reservation Request
@@ -498,22 +499,27 @@ ${dateStr} ${sl.label}
 
 ▼ Email Address:
 
-▼ Language Preference (日本語 / English):
+▼ Language Preference (Japanese / English):
 
 ▼ Any Special Requests:
 `);
 
     row.innerHTML = `
-      <div class="session-time">${sl.label}</div>
+      <div class="session-time">
+        ${sl.label}
+        <span style="display:inline-block; margin-left:8px; font-size:10px; font-weight:700; letter-spacing:1px; padding:2px 8px; border-radius:3px; background:var(--blue-light); color:var(--blue-dark); font-family:'Noto Sans JP',sans-serif; vertical-align:middle;">${level}</span>
+      </div>
       <div class="session-info">
-        定員 ${CAP}名 ／ 予約済 ${sl.booked}名<br>
+        Capacity ${CAP} / Booked ${sl.booked}<br>
         <div class="seats-visual">${seatsHtml}</div>
       </div>
       <div class="session-right">
         <div class="session-status ${statusCls}">${statusText}</div>
-        ${sl.status !== 'full'
-          ? `<a class="book-btn" href="mailto:${CONTACT_EMAIL}?subject=${subj}&body=${body}">予約する →</a>`
-          : `<button class="book-btn" disabled>受付終了</button>`}
+        ${sl.blocked
+          ? `<button class="book-btn" disabled>Not Available</button>`
+          : sl.status === 'full'
+          ? `<button class="book-btn" disabled>Fully Booked</button>`
+          : `<a class="book-btn" href="mailto:${CONTACT_EMAIL}?subject=${subj}&body=${body}">Book Now →</a>`}
       </div>
     `;
     sessionsEl.appendChild(row);
